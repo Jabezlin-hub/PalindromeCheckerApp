@@ -3,32 +3,18 @@ import java.util.Scanner;
 public class PalindromeCheckerApp {
 
     public static void main(String[] args) {
+        try (Scanner sc = new Scanner(System.in)) {
+            System.out.print("Input : ");
+            String input = sc.nextLine();
 
-        Scanner sc = new Scanner(System.in);
-        System.out.print("Input : ");
-        String input = sc.nextLine();
+            long startTime = System.nanoTime();
+            boolean strict = PalindromeChecker.isPalindromeStrict(input);
+            boolean phrase = PalindromeChecker.isPalindromePhrase(input);
+            long executionTime = System.nanoTime() - startTime;
 
-        long startTime = System.nanoTime();
-
-        boolean isPalindrome = true;
-        int start = 0;
-        int end = input.length() - 1;
-
-        while (start < end) {
-            if (input.charAt(start) != input.charAt(end)) {
-                isPalindrome = false;
-                break;
-            }
-            start++;
-            end--;
+            System.out.println("Exact match?          : " + strict);
+            System.out.println("Ignoring case/symbols : " + phrase);
+            System.out.println("Execution Time        : " + executionTime + " ns");
         }
-
-        long endTime = System.nanoTime();
-        long executionTime = endTime - startTime;
-
-        System.out.println("Is Palindrome? : " + isPalindrome);
-        System.out.println("Execution Time : " + executionTime + " ns");
-
-        sc.close();
     }
 }
